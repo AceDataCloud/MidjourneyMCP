@@ -4,41 +4,14 @@
     <vendor email="dev@acedata.cloud" url="https://acedata.cloud">Ace Data Cloud</vendor>
 
     <description><![CDATA[
-<p><b>AI Image Generation</b> with <a href="https://midjourney.com">Midjourney</a> via
-<a href="https://modelcontextprotocol.io">Model Context Protocol (MCP)</a>.</p>
-
-<p>This plugin helps you set up the MCP Midjourney server with JetBrains AI Assistant.
-Once configured, AI Assistant can create, edit, blend and transform images
-— all powered by <a href="https://platform.acedata.cloud?utm_source=jetbrains_marketplace&amp;utm_medium=referral&amp;utm_campaign=evergreen">Ace Data Cloud</a>.</p>
-
-<h3>Features</h3>
-<ul>
-    <li><b>15 AI Tools</b> — Create, edit, blend and transform images</li>
-    <li><b>Easy Setup</b> — One-click copy MCP configuration for AI Assistant</li>
-    <li><b>Dual Mode</b> — STDIO (local) and HTTP (remote) server support</li>
-    <li><b>Token Management</b> — Store API token securely in IDE settings</li>
-</ul>
-
-<h3>Available Tools</h3>
-<ul>
-    <li><b>Imagine</b> — Generate images from text prompts</li>
-    <li><b>Variations</b> — Create variations of existing images</li>
-    <li><b>Upscale</b> — Enhance image resolution</li>
-    <li><b>Blend</b> — Blend multiple images together</li>
-    <li><b>Describe</b> — Get text descriptions of images</li>
-    <li><b>Edits</b> — Transform and edit images</li>
-</ul>
-
-<h3>Quick Start</h3>
+<p>Generate and transform images using an Ace application with existing Midjourney access.</p>
 <ol>
-    <li>Install this plugin</li>
-    <li>Open <b>Settings → Tools → Midjourney MCP</b></li>
-    <li>Enter your <a href="https://platform.acedata.cloud?utm_source=jetbrains_marketplace&amp;utm_medium=referral&amp;utm_campaign=evergreen">Ace Data Cloud</a> API token</li>
-    <li>Click <b>Copy Config</b> and paste into <b>Settings → Tools → AI Assistant → MCP</b></li>
+<li>Open <b>Settings → Tools → Midjourney MCP</b>. Sign in to <a href="https://platform.acedata.cloud/console/applications?utm_source=jetbrains_marketplace&amp;utm_medium=referral&amp;utm_campaign=evergreen">Applications</a> and copy an application key with access to this service from <b>General application</b>. Create a key if the card has none.</li>
+<li>Paste the raw value in <b>API Token</b>, click <b>Apply</b> to save it, then click <b>Copy HTTP Config</b>. The copied configuration contains your credential. Keep it in your personal IDE settings.</li>
+<li>Open <b>Settings → Tools → AI Assistant → Model Context Protocol (MCP)</b>, click <b>Add</b>, select <b>HTTP</b>, paste the configuration and save. Check that the server connects, then call the tool below in AI Assistant chat.</li>
 </ol>
-
-<p>Requires <a href="https://github.com/astral-sh/uv">uv</a> (Python package runner) for STDIO mode,
-or use HTTP mode for zero-install remote access.</p>
+<p>First ask AI Assistant to call <code>midjourney_list_actions</code> to confirm the server responds without starting a billable operation.</p><p>After checking service access and current pricing, submit once. Ask AI Assistant to call <code>midjourney_imagine</code> with <code>{&quot;prompt&quot;: &quot;A blue ceramic mug in soft window light&quot;}</code>. Open the finished image.</p><p>If the response contains only a <code>task_id</code> or is pending, save it and call <code>midjourney_get_task</code> with that value in <code>task_id</code>. On timeout, query the original ID again. Open the final output on success and keep the error and ID on failure.</p>
+<p>Published by Ace Data Cloud. <a href="https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=jetbrains_marketplace&amp;utm_medium=referral&amp;utm_campaign=evergreen">Service documentation</a></p>
 <!-- BEGIN TOKEN ONBOARDING -->
 <h3>Get your Ace Data Cloud API key</h3>
 <ol><li>Open <a href="https://platform.acedata.cloud/console/applications?utm_source=jetbrains_marketplace&amp;utm_medium=referral&amp;utm_campaign=evergreen">Ace Data Cloud → Applications</a>. Sign in, or register an account first.</li><li>Find <b>General application</b>. A general key can use the services available to your account; a dedicated application&#x27;s key is limited to its service. Check the required service/model access and <a href="https://platform.acedata.cloud/models?utm_source=jetbrains_marketplace&amp;utm_medium=referral&amp;utm_campaign=evergreen">current pricing</a>.</li><li>Copy the <b>API Key</b> from the General application card, or open <b>Keys / Manage Keys</b> to copy an existing key. Paste only the raw token into the client&#x27;s API Key / API Token field or environment variable, without quotation marks, spaces, or <code>Bearer </code>. Only a manually configured HTTP <code>Authorization</code> header needs the <code>Bearer </code> prefix. A <code>platform-...</code> account-management token cannot replace a generation API key.</li></ol>

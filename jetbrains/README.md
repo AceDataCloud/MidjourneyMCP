@@ -1,24 +1,32 @@
-# Midjourney MCP — JetBrains Plugin
+# Midjourney MCP
 
-AI Image Generation with [Midjourney](https://midjourney.com) via [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) for JetBrains IDEs.
+[中文上手](README.zh-CN.md)
 
-<!-- Plugin description -->
-This plugin helps you set up the MCP Midjourney server with JetBrains AI Assistant.
-Once configured, AI Assistant can create, edit, blend and transform images
-— all powered by [Ace Data Cloud](https://platform.acedata.cloud?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen).
+Generate and transform images using an Ace application with existing Midjourney access. Published by Ace Data Cloud.
 
-**15 AI Tools** — Create, edit, blend and transform images.
-<!-- Plugin description end -->
+## Install
 
-## Quick Start
+Search for **Midjourney MCP** under **Settings → Plugins → Marketplace** and check the publisher, Ace Data Cloud. [Marketplace lookup](https://plugins.jetbrains.com/plugin/30784). If your IDE offers no compatible release, use the gear menu’s **Install Plugin from Disk** with a trusted ZIP for this plugin.
 
-1. Install this plugin from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/com.acedatacloud.mcp.midjourney)
-2. Open **Settings → Tools → Midjourney MCP**
-3. Enter your [Ace Data Cloud](https://platform.acedata.cloud?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen) API token
-4. Click **Copy Config** (STDIO or HTTP)
-5. Paste into **Settings → Tools → AI Assistant → Model Context Protocol (MCP)**
+## Connect AI Assistant over HTTP
 
-### Get your API key
+1. Open **Settings → Tools → Midjourney MCP**. Sign in to [Applications](https://platform.acedata.cloud/console/applications?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen) and copy an application key with access to this service from **General application**. Create a key if the card has none.
+2. Paste the raw value in **API Token**, click **Apply** to save it, then click **Copy HTTP Config**. The copied configuration contains your credential. Keep it in your personal IDE settings.
+3. Open **Settings → Tools → AI Assistant → Model Context Protocol (MCP)**, click **Add**, select **HTTP**, paste the configuration and save. Check that the server connects, then call the tool below in AI Assistant chat.
+
+## First use in chat
+
+First ask AI Assistant to call `midjourney_list_actions` to confirm the server responds without starting a billable operation.
+
+After checking service access and current pricing, submit once. Ask AI Assistant to call `midjourney_imagine` with `{"prompt": "A blue ceramic mug in soft window light"}`. Open the finished image.
+
+If the response contains only a `task_id` or is pending, save it and call `midjourney_get_task` with that value in `task_id`. On timeout, query the original ID again. Open the final output on success and keep the error and ID on failure.
+
+### Local STDIO connection
+
+For a local server, install [uv](https://docs.astral.sh/uv/) and make `uvx` available to the IDE. After saving the credential, click **Copy STDIO Config**. In AI Assistant’s **Add** dialog select **STDIO** and paste the configuration to launch `mcp-midjourney`. Choose one transport per server.
+
+## Credentials and troubleshooting
 
 <!-- BEGIN TOKEN ONBOARDING -->
 1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen). Sign in, or register an account first.
@@ -32,48 +40,10 @@ Confirm the application's balance can cover your first request; any trial allowa
 **Optional — separate integration key:** After setup, use **Keys / Manage Keys → Create** if you need an independently revocable key. Review **Expiration Time**, **Set Usage Limitation**, and **Allowed APIs**, then copy the new token from the key list. See the [detailed credential guide](https://platform.acedata.cloud/documents/platform-credential-create?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen).
 <!-- END TOKEN ONBOARDING -->
 
-### STDIO Mode (Local)
+If tools are missing, check the server status in AI Assistant and refresh its tools. For a 401, check the credential and its expiry. For a 403, check service permissions. Keep configurations containing credentials out of shared projects and screenshots.
 
-Runs the MCP server locally. Requires [uv](https://github.com/astral-sh/uv) installed.
+[Plugin source](https://github.com/AceDataCloud/MidjourneyMCP) · [PyPI](https://pypi.org/project/mcp-midjourney/)
 
-```json
-{
-  "mcpServers": {
-    "midjourney": {
-      "command": "uvx",
-      "args": ["mcp-midjourney"],
-      "env": {
-        "ACEDATACLOUD_API_TOKEN": "your-token"
-      }
-    }
-  }
-}
-```
-
-### HTTP Mode (Remote)
-
-Connects to the hosted MCP server at `midjourney.mcp.acedata.cloud`. No local install needed.
-
-```json
-{
-  "mcpServers": {
-    "midjourney": {
-      "url": "https://midjourney.mcp.acedata.cloud/mcp",
-      "headers": {
-        "Authorization": "Bearer your-token"
-      }
-    }
-  }
-}
-```
-
-## Links
-
-- [Ace Data Cloud Platform](https://platform.acedata.cloud?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen)
-- [Service details](https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen)
-- [PyPI Package](https://pypi.org/project/mcp-midjourney/)
-- [Source Code](https://github.com/AceDataCloud/MidjourneyMCP)
-
-## License
+[Service documentation](https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen) · [Server tools and configuration](../README.md) · [JetBrains MCP](https://www.jetbrains.com/help/ai-assistant/mcp.html#connect-to-an-mcp-server)
 
 MIT
