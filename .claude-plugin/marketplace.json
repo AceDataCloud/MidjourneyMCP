@@ -1,0 +1,16 @@
+{
+  "name": "acedatacloud-midjourney",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "metadata": {
+    "description": "Midjourney for Claude through Ace Data Cloud."
+  },
+  "plugins": [
+    {
+      "name": "ace-midjourney",
+      "source": "./claude",
+      "description": "Create a Midjourney image grid, explore variations, or upscale a selected image."
+    }
+  ]
+}

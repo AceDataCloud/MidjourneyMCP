@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "midjourney": {
+      "type": "http",
+      "url": "https://midjourney.mcp.acedata.cloud/mcp"
+    }
+  }
+}
