@@ -7,9 +7,10 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import READ
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def midjourney_get_seed(
     image_id: Annotated[
         str,

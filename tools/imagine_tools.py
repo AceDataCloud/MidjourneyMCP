@@ -6,11 +6,12 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import CREATE, CREATE_EXTERNAL, EXTERNAL_WRITE
 from core.types import DEFAULT_MODE, ImagineAction, MidjourneyMode, MidjourneyVersion
 from core.utils import format_imagine_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def midjourney_imagine(
     prompt: Annotated[
         str,
@@ -138,7 +139,7 @@ async def midjourney_imagine(
     return format_imagine_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE)
 async def midjourney_transform(
     image_id: Annotated[
         str,
@@ -210,7 +211,7 @@ async def midjourney_transform(
     return format_imagine_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE_EXTERNAL)
 async def midjourney_blend(
     image_urls: Annotated[
         list[str],
@@ -257,7 +258,7 @@ async def midjourney_blend(
     return format_imagine_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE_EXTERNAL)
 async def midjourney_with_reference(
     reference_image_url: Annotated[
         str,

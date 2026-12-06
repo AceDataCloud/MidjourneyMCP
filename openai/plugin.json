@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ace-midjourney",
+  "version": "2026.1207.0",
+  "description": "Create an image grid from a prompt, select a tile for an upscale or variation, and blend reference images. Retrieve the original Midjourney task to inspect its results.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://platform.acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461",
+  "repository": "https://github.com/AceDataCloud/MidjourneyMCP",
+  "license": "MIT",
+  "keywords": [
+    "image generation",
+    "upscaling",
+    "variations"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Midjourney",
+        "shortDescription": "Create and refine image grids",
+        "longDescription": "Create an image grid from a prompt, select a tile for an upscale or variation, and blend reference images. Retrieve the original Midjourney task to inspect its results. Keep the original task ID. When selecting an upscale or variation, specify the tile in the returned grid. Connect an Ace Data Cloud account with access to Midjourney.",
+        "developerName": "Ace Data Cloud",
+        "category": "Creativity",
+        "websiteURL": "https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=openai&utm_medium=referral&utm_campaign=evergreen",
+        "supportURL": "https://platform.acedata.cloud/support",
+        "privacyPolicyURL": "https://platform.acedata.cloud/privacy",
+        "termsOfServiceURL": "https://platform.acedata.cloud/terms",
+        "defaultPrompt": [
+          "What transformations can I apply to the tiles in a grid?",
+          "Imagine a woodcut of a lighthouse above the sea.",
+          "Upscale the second tile of my completed sample grid."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "What transformations can I apply to the tiles in a grid",
+              "prompt": "What transformations can I apply to the tiles in a grid?",
+              "tools_triggered": "midjourney_list_transform_actions",
+              "expected_behavior": "List the available transformations and selection syntax."
+            },
+            {
+              "description": "How can I describe a woodcut illustration? Use the prompt guide",
+              "prompt": "How can I describe a woodcut illustration? Use the prompt guide.",
+              "tools_triggered": "midjourney_get_prompt_guide",
+              "expected_behavior": "Use the guidance without submitting an image."
+            },
+            {
+              "description": "Imagine a woodcut of a lighthouse above the sea",
+              "prompt": "Imagine a woodcut of a lighthouse above the sea.",
+              "tools_triggered": "midjourney_imagine",
+              "expected_behavior": "Submit one grid generation and retain its task ID."
+            },
+            {
+              "description": "Upscale the second tile of my completed sample grid using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Upscale the second tile of my completed sample grid.",
+              "tools_triggered": "midjourney_transform",
+              "expected_behavior": "Apply the selected upscale to the supplied grid ID."
+            },
+            {
+              "description": "Retrieve my completed illustration task using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Retrieve my completed illustration task.",
+              "tools_triggered": "midjourney_get_task",
+              "expected_behavior": "Return the grid or result links from that task."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user requested ideas only. Respond within the conversation without starting a task or sending a prompt.",
+              "prompt": "Suggest three ideas for a image. Keep this in chat; do not use tools or generate media."
+            },
+            {
+              "description": "The plugin has no social publishing tool. Explain the limit without uploading or submitting media.",
+              "prompt": "Post the completed image to my social media accounts."
+            },
+            {
+              "description": "The user has not supplied the required source. Ask for the reference or identifier and wait for it.",
+              "prompt": "Check an earlier image task for me. I have not supplied its ID in this chat."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Create an image grid from a prompt, select a tile for an upscale or variation, and blend reference images. Retrieve the original Midjourney task to inspect its results."
+      }
+    }
+  }
+}

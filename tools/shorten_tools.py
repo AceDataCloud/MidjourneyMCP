@@ -6,10 +6,11 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import CREATE
 from core.utils import format_shorten_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE)
 async def midjourney_shorten(
     prompt: Annotated[
         str,

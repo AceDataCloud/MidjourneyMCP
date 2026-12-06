@@ -6,11 +6,12 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import EXTERNAL_WRITE
 from core.types import DEFAULT_MODE, MidjourneyMode
 from core.utils import format_edit_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def midjourney_edit(
     image_url: Annotated[
         str,

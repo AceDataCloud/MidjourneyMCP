@@ -6,11 +6,12 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import EXTERNAL_WRITE
 from core.types import DEFAULT_VIDEO_MODE, VideoMode, VideoResolution
 from core.utils import format_video_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def midjourney_generate_video(
     image_url: Annotated[
         str,
@@ -93,7 +94,7 @@ async def midjourney_generate_video(
     return format_video_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def midjourney_extend_video(
     video_id: Annotated[
         str,

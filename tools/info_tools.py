@@ -1,9 +1,10 @@
 """Informational tools for Midjourney API."""
 
 from core.server import mcp
+from core.tool_annotations import READ
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def midjourney_list_actions() -> str:
     """List all available Midjourney API actions and corresponding tools.
 
@@ -53,7 +54,7 @@ Workflow Examples:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def midjourney_get_prompt_guide() -> str:
     """Get guidance on writing effective prompts for Midjourney.
 
@@ -112,7 +113,7 @@ Tips for Best Results:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def midjourney_list_transform_actions() -> str:
     """List all available transformation actions for Midjourney images.
 
