@@ -10,6 +10,12 @@
 
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for AI image and video generation using [Midjourney](https://midjourney.com) through the [AceDataCloud API](https://platform.acedata.cloud?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
 
+## Use Midjourney in Gemini CLI
+
+Install the extension with `gemini extensions install https://github.com/AceDataCloud/MidjourneyMCP`. On the Gateway's [Applications page](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen), sign in, open **General application** and copy an API key with Midjourney access. Paste the key at the extension's credential prompt. To change it later, run `gemini extensions config midjourney-by-ace-data-cloud "Ace Data Cloud Midjourney API Token"`.
+
+Run `gemini mcp list` to check the hosted connection. Ask Gemini to call the reference tool `midjourney_list_actions`. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
+
 ## Retrieve an existing Midjourney result
 
 Midjourney is currently outside the public Ace Data Cloud service catalog. The workflows below require a credential with existing Midjourney API access. [Midjourney service details and pricing](https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=github&utm_medium=referral&utm_campaign=evergreen)

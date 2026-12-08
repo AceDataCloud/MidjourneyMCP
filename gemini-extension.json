@@ -1,0 +1,31 @@
+{
+  "name": "midjourney-by-ace-data-cloud",
+  "description": "Use Midjourney media tools and retrieve original tasks through Ace Data Cloud.",
+  "mcpServers": {
+    "midjourney": {
+      "httpUrl": "https://midjourney.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ACEDATACLOUD_MIDJOURNEY_TOKEN}"
+      },
+      "includeTools": [
+        "midjourney_list_actions",
+        "midjourney_get_prompt_guide",
+        "midjourney_imagine",
+        "midjourney_edit",
+        "midjourney_transform",
+        "midjourney_blend",
+        "midjourney_get_task",
+        "midjourney_get_tasks_batch"
+      ]
+    }
+  },
+  "settings": [
+    {
+      "name": "Ace Data Cloud Midjourney API Token",
+      "description": "Create or copy an application API key with Midjourney access at https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen . Paste the raw key.",
+      "envVar": "ACEDATACLOUD_MIDJOURNEY_TOKEN",
+      "sensitive": true
+    }
+  ],
+  "version": "2026.12.8"
+}
