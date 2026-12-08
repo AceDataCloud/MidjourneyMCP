@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "midjourney",
-  "version": "2026.1208.0",
-  "description": "Generate Midjourney images, blend references, describe images and transform a selected result.",
+  "version": "2026.1208.1",
+  "description": "Extract a named PNG tile from a local four-up concept grid for a repository asset. Inspect or transform an original Midjourney result when requested.",
   "author": {
     "name": "Ace Data Cloud",
     "url": "https://github.com/AceDataCloud",
@@ -13,7 +13,10 @@
   "license": "MIT",
   "keywords": [
     "midjourney",
-    "image",
+    "asset-pipeline",
+    "contact-sheet",
+    "design-review",
+    "image-processing",
     "copilot"
   ],
   "extensions": {

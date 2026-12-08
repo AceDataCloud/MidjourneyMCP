@@ -4,6 +4,10 @@
 
 生成或混合 Midjourney 图像，对已有结果执行变体或放大。 [English](README.md)
 
+## 本地开发用例
+
+按从左到右、从上到下的编号，从本地 2×2 方案图中提取选定格，保存为仓库可用的 PNG。样例第 3 格为左下绿色区域，已有输出文件会被保护。 [离线脚本和样例](skills/midjourney/SKILL.md#offline-repository-workflow)只需 Python 和 Pillow，无需账号。
+
 ```sh
 copilot plugin marketplace add AceDataCloud/MCPs
 copilot plugin install midjourney@acedatacloud

@@ -4,6 +4,10 @@
 
 Generate Midjourney images, blend references, describe images and transform a selected result. [简体中文](README.zh-CN.md)
 
+## Local repository workflow
+
+Select the exact concept tile referenced by a design review before integrating it into a repository. The [runnable example](skills/midjourney/SKILL.md#offline-repository-workflow) uses local files and works without an account or network.
+
 ## Install
 
 ```sh
