@@ -1,6 +1,6 @@
 {
-  "name": "midjourney-by-ace-data-cloud",
-  "description": "Use Midjourney media tools and retrieve original tasks through Ace Data Cloud.",
+  "name": "midjourney",
+  "description": "Generate, edit, blend and transform Midjourney images and retrieve the original task.",
   "mcpServers": {
     "midjourney": {
       "httpUrl": "https://midjourney.mcp.acedata.cloud/mcp",
@@ -16,5 +16,5 @@
       ]
     }
   },
-  "version": "2026.12.8.3"
+  "version": "2026.12.8.4"
 }

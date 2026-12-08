@@ -16,6 +16,8 @@ Install the extension with `gemini extensions install https://github.com/AceData
 
 Ask Gemini to call the reference tool `midjourney_list_actions`. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
 
+To upgrade an existing installation, run `gemini extensions list`, find the installed name for this repository, then run `gemini extensions update <installed-name>` and start a new session.
+
 ## Retrieve an existing Midjourney result
 
 Midjourney is currently outside the public Ace Data Cloud service catalog. The workflows below require a credential with existing Midjourney API access. [Midjourney service details and pricing](https://platform.acedata.cloud/services/d87e5e99-b797-4ade-9e73-b896896b0461?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
