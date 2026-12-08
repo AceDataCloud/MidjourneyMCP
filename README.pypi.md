@@ -13,9 +13,9 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for AI 
 
 ## Use Midjourney in Gemini CLI
 
-Install the extension with `gemini extensions install https://github.com/AceDataCloud/MidjourneyMCP`. On the Gateway's [Applications page](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen), sign in, open **General application** and copy an API key with Midjourney access. Paste the key at the extension's credential prompt. To change it later, run `gemini extensions config midjourney-by-ace-data-cloud "Ace Data Cloud Midjourney API Token"`.
+Install the extension with `gemini extensions install https://github.com/AceDataCloud/MidjourneyMCP`. In an interactive Gemini CLI session, run `/mcp auth midjourney`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
 
-Run `gemini mcp list` to check the hosted connection. Ask Gemini to call the reference tool `midjourney_list_actions`. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
+Ask Gemini to call the reference tool `midjourney_list_actions`. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
 
 ## Retrieve an existing Midjourney result
 

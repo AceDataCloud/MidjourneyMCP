@@ -4,9 +4,6 @@
   "mcpServers": {
     "midjourney": {
       "httpUrl": "https://midjourney.mcp.acedata.cloud/mcp",
-      "headers": {
-        "Authorization": "Bearer ${ACEDATACLOUD_MIDJOURNEY_TOKEN}"
-      },
       "includeTools": [
         "midjourney_list_actions",
         "midjourney_get_prompt_guide",
@@ -19,13 +16,5 @@
       ]
     }
   },
-  "settings": [
-    {
-      "name": "Ace Data Cloud Midjourney API Token",
-      "description": "Create or copy an application API key with Midjourney access at https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen . Paste the raw key.",
-      "envVar": "ACEDATACLOUD_MIDJOURNEY_TOKEN",
-      "sensitive": true
-    }
-  ],
-  "version": "2026.12.8"
+  "version": "2026.12.8.3"
 }
