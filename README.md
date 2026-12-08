@@ -1,5 +1,7 @@
 # MidjourneyMCP
 
+Using FastGPT? [Install Midjourney and run your first workflow](https://github.com/AceDataCloud/MCPs/blob/main/midjourney/fastgpt/README.md) · [中文图文教程](https://github.com/AceDataCloud/MCPs/blob/main/midjourney/fastgpt/README_zh_CN.md)
+
 <!-- mcp-name: io.github.AceDataCloud/mcp-midjourney -->
 
 [![PyPI version](https://img.shields.io/pypi/v/mcp-midjourney.svg)](https://pypi.org/project/mcp-midjourney/)
