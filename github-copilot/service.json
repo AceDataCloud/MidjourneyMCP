@@ -1,0 +1,15 @@
+{
+  "id": "midjourney",
+  "package": "mcp-midjourney",
+  "version": "2026.12.6.3",
+  "tools": [
+    "midjourney_list_actions",
+    "midjourney_list_transform_actions",
+    "midjourney_imagine",
+    "midjourney_blend",
+    "midjourney_with_reference",
+    "midjourney_transform",
+    "midjourney_describe",
+    "midjourney_get_task"
+  ]
+}

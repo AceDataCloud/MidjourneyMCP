@@ -1,0 +1,27 @@
+{
+  "name": "acedatacloud-midjourney-copilot",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "plugins": [
+    {
+      "name": "midjourney",
+      "version": "2026.1208.0",
+      "description": "Generate Midjourney images, blend references, describe images and transform a selected result.",
+      "author": {
+        "name": "Ace Data Cloud",
+        "url": "https://github.com/AceDataCloud",
+        "email": "dev@acedata.cloud"
+      },
+      "homepage": "https://github.com/AceDataCloud/MidjourneyMCP/tree/main/github-copilot",
+      "repository": "https://github.com/AceDataCloud/MidjourneyMCP",
+      "license": "MIT",
+      "keywords": [
+        "midjourney",
+        "image",
+        "copilot"
+      ],
+      "source": "./github-copilot"
+    }
+  ]
+}
