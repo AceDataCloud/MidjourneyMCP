@@ -11,7 +11,7 @@ from core.types import DEFAULT_MODE, ImagineAction, MidjourneyMode, MidjourneyVe
 from core.utils import format_imagine_result
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Generate images from a prompt"}))
 async def midjourney_imagine(
     prompt: Annotated[
         str,
@@ -139,7 +139,7 @@ async def midjourney_imagine(
     return format_imagine_result(result)
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Transform a Midjourney image"}))
 async def midjourney_transform(
     image_id: Annotated[
         str,
@@ -211,7 +211,7 @@ async def midjourney_transform(
     return format_imagine_result(result)
 
 
-@mcp.tool(annotations=CREATE_EXTERNAL)
+@mcp.tool(annotations=CREATE_EXTERNAL.model_copy(update={"title": "Blend images"}))
 async def midjourney_blend(
     image_urls: Annotated[
         list[str],
@@ -258,7 +258,9 @@ async def midjourney_blend(
     return format_imagine_result(result)
 
 
-@mcp.tool(annotations=CREATE_EXTERNAL)
+@mcp.tool(
+    annotations=CREATE_EXTERNAL.model_copy(update={"title": "Generate images from a reference"})
+)
 async def midjourney_with_reference(
     reference_image_url: Annotated[
         str,

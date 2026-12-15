@@ -10,7 +10,7 @@ from core.server import mcp
 from core.tool_annotations import READ
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get an image seed"}))
 async def midjourney_get_seed(
     image_id: Annotated[
         str,

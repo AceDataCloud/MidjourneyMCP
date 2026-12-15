@@ -10,7 +10,7 @@ from core.tool_annotations import CREATE
 from core.utils import format_shorten_result
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Shorten a Midjourney prompt"}))
 async def midjourney_shorten(
     prompt: Annotated[
         str,

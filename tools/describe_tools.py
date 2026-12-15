@@ -10,7 +10,7 @@ from core.tool_annotations import READ_EXTERNAL
 from core.utils import format_describe_result
 
 
-@mcp.tool(annotations=READ_EXTERNAL)
+@mcp.tool(annotations=READ_EXTERNAL.model_copy(update={"title": "Describe an image"}))
 async def midjourney_describe(
     image_url: Annotated[
         str,

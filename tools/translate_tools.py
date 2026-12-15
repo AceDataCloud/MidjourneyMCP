@@ -10,7 +10,7 @@ from core.tool_annotations import CREATE
 from core.utils import format_translate_result
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Translate a prompt into English"}))
 async def midjourney_translate(
     content: Annotated[
         str,

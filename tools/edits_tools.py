@@ -11,7 +11,7 @@ from core.types import DEFAULT_MODE, MidjourneyMode
 from core.utils import format_edit_result
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Edit a Midjourney image"}))
 async def midjourney_edit(
     image_url: Annotated[
         str,

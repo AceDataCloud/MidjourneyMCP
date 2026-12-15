@@ -4,7 +4,7 @@ from core.server import mcp
 from core.tool_annotations import READ
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Midjourney actions"}))
 async def midjourney_list_actions() -> str:
     """List all available Midjourney API actions and corresponding tools.
 
@@ -54,7 +54,7 @@ Workflow Examples:
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get the Midjourney prompt guide"}))
 async def midjourney_get_prompt_guide() -> str:
     """Get guidance on writing effective prompts for Midjourney.
 
@@ -113,7 +113,7 @@ Tips for Best Results:
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List image transformations"}))
 async def midjourney_list_transform_actions() -> str:
     """List all available transformation actions for Midjourney images.
 

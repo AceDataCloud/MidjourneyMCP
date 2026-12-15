@@ -12,7 +12,7 @@ from core.tool_annotations import READ
 from core.utils import format_task_result
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get a Midjourney task result"}))
 async def midjourney_get_task(
     task_id: Annotated[
         str | None,
@@ -64,7 +64,7 @@ async def midjourney_get_task(
     return format_task_result(result)
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get multiple Midjourney task results"}))
 async def midjourney_get_tasks_batch(
     task_ids: Annotated[
         list[str] | None,

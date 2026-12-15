@@ -11,7 +11,7 @@ from core.types import DEFAULT_VIDEO_MODE, VideoMode, VideoResolution
 from core.utils import format_video_result
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Generate a video"}))
 async def midjourney_generate_video(
     image_url: Annotated[
         str,
@@ -94,7 +94,7 @@ async def midjourney_generate_video(
     return format_video_result(result)
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Extend a video"}))
 async def midjourney_extend_video(
     video_id: Annotated[
         str,
