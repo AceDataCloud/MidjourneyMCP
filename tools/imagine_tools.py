@@ -22,7 +22,7 @@ async def midjourney_imagine(
     mode: Annotated[
         MidjourneyMode,
         Field(
-            description="Generation mode. 'fast' is recommended and 'relax' is slower but cheaper. 'turbo' is faster on supported versions. V8.2 supports it; V8.1 only supports fast and relax."
+            description="Generation mode. 'fast' is recommended and 'relax' is slower but cheaper. 'turbo' is faster on supported versions. V8.2 supports it; V8.1 and V9 support fast and relax."
         ),
     ] = DEFAULT_MODE,
     translation: Annotated[
@@ -50,13 +50,13 @@ async def midjourney_imagine(
     version: Annotated[
         MidjourneyVersion | None,
         Field(
-            description="Midjourney model version to use, e.g. '8.2', '8.1', '8', '7', '6.1'. '8.2' is the latest version and is recommended. Leave unset to use Midjourney's default."
+            description="Midjourney model version to use, use '9' for V9. The API default is '8.2'."
         ),
     ] = None,
     hd: Annotated[
         bool,
         Field(
-            description="Enable HD output. V8.2 supports HD; V8.1 uses separate SD and HD resolution-based rates."
+            description="Enable HD output. V9 and V8.2 support HD; V8.1 uses separate SD and HD resolution-based rates."
         ),
     ] = False,
     quality: Annotated[
@@ -91,6 +91,10 @@ async def midjourney_imagine(
             validation_alias="async", description="Whether to process the request asynchronously."
         ),
     ] = None,
+    thinking: Annotated[
+        bool, Field(description="Enable V9 thinking. Cannot be combined with draft.")
+    ] = False,
+    draft: Annotated[bool, Field(description="Generate a V9 draft sheet of 24 previews.")] = False,
 ) -> str:
     """Generate AI images from a text prompt using Midjourney.
 
@@ -120,6 +124,10 @@ async def midjourney_imagine(
         payload["callback_url"] = callback_url
     if version is not None:
         payload["version"] = version
+    if thinking:
+        payload["thinking"] = True
+    if draft:
+        payload["draft"] = True
     if hd:
         payload["hd"] = hd
     if quality is not None:

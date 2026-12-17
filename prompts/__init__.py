@@ -75,8 +75,8 @@ When the user wants to generate images, choose the appropriate tool based on the
 3. Use 'turbo' for faster results on versions that support it; V8.1 does not support Turbo
 4. Use 'relax' for slower, cheaper generation
 
-## Midjourney V8.2 Features:
-- **V8.2 is the latest model** - use `version='8.2'` for the newest capabilities
+## Midjourney versions:
+- **V9 is opt-in**. Use `version='9'` for HD, thinking, or draft previews. V8.2 remains the default.
 - **Quality and modes**: Quality controls and fast, relax, or Turbo modes are supported.
 
 ## Midjourney V8.1 Features:
@@ -137,7 +137,7 @@ def midjourney_workflow_examples() -> str:
 - Use aspect ratio parameter (--ar) for specific dimensions
 - Use --no parameter to exclude unwanted elements
 - For Chinese speakers, offer translation with `midjourney_translate`
-- Prefer V8.2 for new generations; it supports quality controls and Turbo
+- V8.2 is the default; it supports quality controls and Turbo
 - For V8.1: consider `hd=True` for 2K; do not set `quality` or use Turbo
 - V8.1 style references and moodboards use the selected SD/HD resolution rate
 """
